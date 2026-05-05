@@ -1,0 +1,50 @@
+<!-- templates/bookings.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Bookings</title>
+    <style>
+        body {
+            background-color: #000;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        .booking-card {
+            background: #111;
+            border-radius: 10px;
+            margin: 20px auto;
+            padding: 20px;
+            width: 80%;
+            text-align: left;
+        }
+        .booking-card h3 {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎟️ My Bookings</h1>
+
+    {% if bookings %}
+        {% for booking in bookings %}
+        <div class="booking-card">
+            <h3>Movie: {{ booking.movie.title }}</h3>
+            <p>Theater: {{ booking.theater }}</p>
+            <p>Date: {{ booking.date }}</p>
+            <p>Showtime: {{ booking.showtime }}</p>
+            <p>Seats: {{ booking.seats }}</p>
+            <p>Total Price: ₹{{ booking.price }}</p>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No bookings found yet.</p>
+    {% endif %}
+
+</body>
+</html>

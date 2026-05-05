@@ -1,0 +1,142 @@
+[
+    {
+        "model": "myapp.movie",
+        "pk": 1,
+        "fields": {
+            "title": "Coolie",
+            "image_url": "https://upload.wikimedia.org/wikipedia/en/a/a8/Coolie_%282025_film%29_poster.jpg",
+            "genre": "Action, Drama",
+            "duration": "2hr 30min",
+            "release_date": "2025-08-15",
+            "rating": 8.5,
+            "reviews": "An action-packed entertainer with stunning visuals!",
+            "description": "A high-intensity action thriller about a common man's journey from being a porter to a legendary hero. The film showcases heart-pounding stunts, emotional depth, and powerful storytelling that keeps the audience at the edge of their seat."
+        }
+    },
+    {
+        "model": "myapp.movie",
+        "pk": 2,
+        "fields": {
+            "title": "Jana Nayagan",
+            "image_url": "https://m.media-amazon.com/images/M/MV5BMjEwMGQ2YTMtOTIwNy00MDdjLTkyZjQtMmQ3M2Y5M2NjMzY2XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+            "genre": "Political, Drama",
+            "duration": "2hr 25min",
+            "release_date": "2025-07-12",
+            "rating": 8.2,
+            "reviews": "A thrilling political drama with a strong message.",
+            "description": "A gripping tale of a young politician who challenges corruption and changes the face of governance. The film explores the complexity of power, ethics, and personal sacrifices, all wrapped in a story of resilience and determination."
+        }
+    },
+    {
+        "model": "myapp.movie",
+        "pk": 3,
+        "fields": {
+            "title": "Johnny English",
+            "image_url": "https://lh3.googleusercontent.com/proxy/-KTPv_QHLl3jwm4cjgWx_Oxs_c2xZDZKyepOd2-mNJc2uD8-OsXKndP7yTlQbIGPG3Bo2YznN7Qtfm9ekigd_mN3FsrBdRmSRAB3dXEDBt5Jcr2__Xx490b8om6YFjt1DU--",
+            "genre": "Comedy, Action",
+            "duration": "1hr 45min",
+            "release_date": "2018-09-14",
+            "rating": 7.8,
+            "reviews": "Hilarious and full of action! A fun watch.",
+            "description": "A spy comedy featuring Johnny English, a bumbling yet lovable secret agent who saves the day in the most unexpected ways. His unorthodox methods and hilarious mishaps make for an entertaining and light-hearted spy adventure."
+        }
+    },
+    {
+        "model": "myapp.movie",
+        "pk": 4,
+        "fields": {
+            "title": "Rajasaab",
+            "image_url": "https://filmfare.wwmindia.com/content/2024/jan/therajasaabprabhas11705294924.jpg",
+            "genre": "Action, Drama",
+            "duration": "2hr 40min",
+            "release_date": "2025-12-25",
+            "rating": 9.0,
+            "reviews": "A larger-than-life experience with great performances.",
+            "description": "A power-packed drama about a warrior king who rises to reclaim his throne and bring justice to his kingdom. The movie features breathtaking battle sequences and an emotionally rich storyline about redemption, courage, and honor."
+        }
+    },
+    {
+        "model": "myapp.movie",
+        "pk": 5,
+        "fields": {
+            "title": "OG",
+            "image_url": "https://mir-s3-cdn-cf.behance.net/project_modules/fs/d31eaa180297099.6508904b9e1a5.jpg",
+            "genre": "Thriller, Mystery",
+            "duration": "2hr 10min",
+            "release_date": "2025-06-10",
+            "rating": 9.1,
+            "reviews": "A unique storyline that keeps you on the edge of your seat.",
+            "description": "A suspense thriller that delves into a secretive world where the protagonist must uncover the truth before time runs out. With unexpected twists and dark secrets, this film is sure to keep the audience guessing until the very end."
+        }
+    },
+    {
+        "model": "myapp.movie",
+        "pk": 6,
+        "fields": {
+            "title": "The Paradise",
+            "image_url": "https://images.filmibeat.com/img/popcorn/movie_posters/theparadise-20250303123432-23045.jpg",
+            "genre": "Sci-Fi, Thriller",
+            "duration": "2hr 5min",
+            "release_date": "2025-03-15",
+            "rating": 7.9,
+            "reviews": "A visually stunning sci-fi thriller.",
+            "description": "A dystopian sci-fi film that takes audiences on a journey to a futuristic society where everything is not as perfect as it seems. It raises questions about freedom, control, and the price of perfection, all set against a breathtaking visual landscape."
+        }
+    },
+    {
+        "model": "myapp.movie",
+        "pk": 7,
+        "fields": {
+            "title": "Bad Boy",
+            "image_url": "https://graphicdesignjunction.com/wp-content/uploads/2024/08/movie-poster-15.jpg",
+            "genre": "Crime, Drama",
+            "duration": "2hr 20min",
+            "release_date": "2025-09-05",
+            "rating": 8.0,
+            "reviews": "A gripping crime drama with top-notch performances.",
+            "description": "A high-octane crime thriller that follows the rise and fall of an underworld gangster. Packed with suspense and tension, it delves into the dark world of organized crime and the complex human emotions driving it."
+        }
+    },
+    {
+        "model": "myapp.movie",
+        "pk": 8,
+        "fields": {
+            "title": "The Batman",
+            "image_url": "https://images.squarespace-cdn.com/content/v1/51b3dc8ee4b051b96ceb10de/1600041306046-ZKYYQ868MULDEN30MD3C/New+Poster+Art+For+THE+BATMAN5",
+            "genre": "Action, Thriller",
+            "duration": "2hr 55min",
+            "release_date": "2022-03-04",
+            "rating": 9.3,
+            "reviews": "The best Batman movie to date, dark and gripping!",
+            "description": "A detective-style Batman film that explores Bruce Wayne’s early days as the Dark Knight, fighting corruption in Gotham. With a darker and more grounded tone, the film presents an intense exploration of justice and vengeance."
+        }
+    },
+    {
+        "model": "myapp.movie",
+        "pk": 9,
+        "fields": {
+            "title": "Inception",
+            "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1tsIHUpmMHIb5X_aLNXQSDewN0EvU4QMnjg&s",
+            "genre": "Sci-Fi, Thriller",
+            "duration": "2hr 28min",
+            "release_date": "2010-07-16",
+            "rating": 9.5,
+            "reviews": "A mind-bending masterpiece by Christopher Nolan.",
+            "description": "A thrilling exploration of the dream world, where a skilled thief enters people's subconscious to plant ideas. With complex narratives, stunning visuals, and a gripping plot, 'Inception' challenges the perception of reality itself."
+        }
+    },
+    {
+        "model": "myapp.movie",
+        "pk": 10,
+        "fields": {
+            "title": "Dune",
+            "image_url": "https://m.media-amazon.com/images/I/81AwZnt8dZL._AC_SY679_.jpg",
+            "genre": "Sci-Fi, Adventure",
+            "duration": "2hr 35min",
+            "release_date": "2021-10-22",
+            "rating": 8.7,
+            "reviews": "A sci-fi epic that takes you on an unforgettable journey.",
+            "description": "An adaptation of the legendary sci-fi novel, following the story of a young prince fighting for control of the most valuable resource in the universe. With stunning visuals and deep political intrigue, the film is a mesmerizing epic of survival and power."
+        }
+    }
+]

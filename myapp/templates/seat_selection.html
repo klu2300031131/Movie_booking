@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Seat Selection</title>
+    <style>
+        body {
+            background: #111;
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 30px 20px;
+        }
+
+        .top-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .movie-poster img {
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(255,255,255,0.3);
+        }
+
+        .details {
+            max-width: 400px;
+        }
+
+        .details h1 {
+            margin: 0;
+            font-size: 26px;
+            color: #f44336;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info {
+            font-size: 15px;
+            margin: 8px 0;
+        }
+
+        .screen {
+            background: #ccc;
+            height: 30px;
+            text-align: center;
+            line-height: 30px;
+            color: black;
+            font-weight: bold;
+            border-radius: 5px;
+            margin: 20px auto;
+            width: 90%;
+        }
+
+        .seats {
+            display: grid;
+            grid-template-columns: repeat(10, 40px);
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .seat {
+            width: 40px;
+            height: 40px;
+            background-color: #444;
+            border-radius: 7px;
+            cursor: pointer;
+            text-align: center;
+            line-height: 40px;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .seat:hover {
+            box-shadow: 0 0 5px limegreen;
+        }
+
+        .seat.luxury {
+            background-color: #3f51b5;
+        }
+
+        .seat.occupied {
+            background-color: red;
+            cursor: not-allowed;
+        }
+
+        .seat.selected {
+            background-color: limegreen;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .legend div {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend span {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        #summary {
+            margin-top: 15px;
+            font-size: 16px;
+            text-align: center;
+            color: #0f0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-container">
+    <div class="movie-poster">
+        <img src="{{ movie.image_url|default:'https://via.placeholder.com/400' }}" alt="{{ movie.title }}">
+    </div>
+
+    <div class="details">
+        <h1>🍿 Seat Selection</h1>
+        <div class="info"><strong>Movie:</strong> {{ movie.title }}</div>
+        <div class="info"><strong>Location:</strong> {{ location }}</div>
+        <div class="info"><strong>Theater:</strong> {{ theater }}</div>
+        <div class="info"><strong>Date:</strong> {{ date }}</div>
+        <div class="info"><strong>Time:</strong> {{ showtime }}</div>
+    </div>
+</div>
+
+<div class="screen">SCREEN</div>
+
+<div class="seats">
+    {% for row in "ABCDEFG" %}
+        {% for col in "1234567890" %}
+            {% with seat_num=row|add:col %}
+                {% if row == "G" %}
+                    <div class="seat luxury" data-seat="{{ seat_num }}" data-price="280">{{ seat_num }}</div>
+                {% else %}
+                    <div class="seat" data-seat="{{ seat_num }}" data-price="200">{{ seat_num }}</div>
+                {% endif %}
+            {% endwith %}
+        {% endfor %}
+    {% endfor %}
+</div>
+
+<div class="legend">
+    <div><span style="background:#444;"></span> Normal (₹200)</div>
+    <div><span style="background:#3f51b5;"></span> Luxury (₹280)</div>
+    <div><span style="background:limegreen;"></span> Selected</div>
+</div>
+
+<div id="summary">Selected: 0 | Total: ₹0</div>
+
+<div style="text-align: center; margin-top: 20px;">
+    <button id="bookBtn" style="
+        background-color: #f44336;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    ">
+        Book Now
+    </button>
+</div>
+
+<script>
+    const seats = document.querySelectorAll('.seat:not(.occupied)');
+    const summary = document.getElementById('summary');
+    const bookBtn = document.getElementById('bookBtn');
+
+    let selectedCount = 0;
+    let totalPrice = 0;
+    let selectedSeats = [];
+
+    seats.forEach(seat => {
+        seat.addEventListener('click', () => {
+            const seatNum = seat.dataset.seat;
+            const seatPrice = parseInt(seat.dataset.price);
+
+            if (!seat.classList.contains('selected')) {
+                seat.classList.add('selected');
+                selectedCount++;
+                totalPrice += seatPrice;
+                selectedSeats.push(seatNum);
+            } else {
+                seat.classList.remove('selected');
+                selectedCount--;
+                totalPrice -= seatPrice;
+                selectedSeats = selectedSeats.filter(s => s !== seatNum);
+            }
+
+            summary.innerText = `Selected: ${selectedCount} | Total: ₹${totalPrice} | Seats: ${selectedSeats.join(', ')}`;
+        });
+    });
+
+    bookBtn.addEventListener('click', () => {
+        if (selectedSeats.length === 0) {
+            alert('Please select at least one seat before booking.');
+        } else {
+           const queryParams = new URLSearchParams({
+    movie_id: '{{ movie.id }}',
+    seats: selectedSeats.join(','),
+    price: totalPrice,
+    location: '{{ location }}',
+    showtime: '{{ showtime }}'
+});
+
+            window.location.href = `/payment/?${queryParams.toString()}`;
+        }
+    });
+</script>
+
+</body>
+</html>

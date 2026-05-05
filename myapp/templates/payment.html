@@ -1,0 +1,127 @@
+<!-- templates/payment.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Summary</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 40px;
+        }
+        .container {
+            background: #fff;
+            padding: 25px;
+            max-width: 1000px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+        }
+        .left, .right {
+            flex: 1;
+        }
+        .left img {
+            width: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+            height: 100%;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .details p {
+            font-size: 17px;
+            margin: 8px 0;
+        }
+        .success {
+            color: green;
+            font-weight: bold;
+            text-align: center;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+            text-align: center;
+        }
+        .email-form {
+            margin-top: 25px;
+        }
+        .email-form input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0 20px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #e50914;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 6px;
+            width: 100%;
+        }
+        .qr {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .qr img {
+            width: 160px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Payment Summary</h1>
+
+    <div class="container">
+        <div class="left">
+            <img src="{{ movie.image_url|default:'https://via.placeholder.com/400' }}" alt="{{ movie.title }}">
+        </div>
+
+        <div class="right">
+            {% if message %}
+                <p class="success">{{ message }}</p>
+            {% elif error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <div class="details">
+                <p><strong>🎬 Movie:</strong> {{ movie.title }}</p>
+                <p><strong>🏢 Theater:</strong> {{ theater }}</p>
+                <p><strong>📍 Location:</strong> {{ location }}</p>
+                <p><strong>📅 Date:</strong> {{ date }}</p>
+                <p><strong>⏰ Showtime:</strong> {{ showtime }}</p>
+                <p><strong>💺 Seats:</strong> {{ seats }}</p>
+                <p><strong>💵 Total Price:</strong> ₹{{ price }}</p>
+            </div>
+
+            <div class="qr">
+                <p><strong>Scan to Pay via UPI:</strong></p>
+                <img src="https://api.qrserver.com/v1/create-qr-code/?data=upi://pay?pa=gsnithinhari06@okhdfcbank&pn=BoxOfficeX&tn=MovieTicket&am={{ price }}&cu=INR&size=200x200" alt="UPI QR Code">
+            </div>
+
+            <div class="email-form">
+                <form method="POST" action="{% url 'send_ticket_email' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="movie" value="{{ movie.title }}">
+                    <input type="hidden" name="theater" value="{{ theater }}">
+                    <input type="hidden" name="location" value="{{ location }}">
+                    <input type="hidden" name="date" value="{{ date }}">
+                    <input type="hidden" name="showtime" value="{{ showtime }}">
+                    <input type="hidden" name="seats" value="{{ seats }}">
+                    <input type="hidden" name="price" value="{{ price }}">
+                    <label for="email"><strong>📧 Enter your Email:</strong></label>
+                    <input type="email" name="email" placeholder="you@example.com" required>
+                    <button type="submit">Send Ticket to Email</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

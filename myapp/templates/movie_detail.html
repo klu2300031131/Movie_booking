@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ movie.title }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #111;
+            color: white;
+        }
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+        .movie-card {
+            display: flex;
+            max-width: 900px;
+            background-color: #222;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+        }
+        .movie-poster {
+            width: 40%;
+        }
+        .movie-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .movie-info {
+            width: 60%;
+            padding: 20px;
+        }
+        .info-box {
+            background-color: #333;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        .info-box p {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+        .rating {
+            font-size: 22px;
+            color: #ff4757;
+            margin-top: 10px;
+        }
+        .back-home {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        .back-home:hover {
+            background-color: #217dbb;
+        }
+        .booking-form {
+    background: linear-gradient(135deg, #1e1e1e, #2a2a2a);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.15);
+    margin-top: 20px;
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+    transition: transform 0.2s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.booking-form:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 25px rgba(255, 255, 255, 0.2);
+}
+
+.booking-form label {
+    display: block;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 12px 0 6px;
+    color: #ddd;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.booking-form select, .booking-form input {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 2px solid #444;
+    background-color: #292929;
+    color: white;
+    outline: none;
+    transition: border 0.3s ease-in-out, background 0.3s;
+}
+
+.booking-form select:focus,
+.booking-form input:focus {
+    border-color: #8e44ad;
+    background: #333;
+}
+
+.booking-form button {
+    background: linear-gradient(135deg, #8e44ad, #6c3483);
+    color: white;
+    padding: 12px 18px;
+    font-size: 17px;
+    font-weight: bold;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out, transform 0.2s ease-in-out;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.booking-form button:hover {
+    background: linear-gradient(135deg, #9b59b6, #7d3c98);
+    transform: scale(1.05);
+}
+
+    </style>
+</head>
+<body>
+
+   <div class="container">
+        <div class="movie-card">
+            <div class="movie-poster">
+                <img src="{{ movie.image_url|default:'https://via.placeholder.com/400' }}" alt="{{ movie.title }}">
+            </div>
+
+            <div class="movie-info">
+                <h1>{{ movie.title }}</h1>
+                <div class="info-box">
+                    <p><strong>🎬 Movie:</strong> {{ movie.title }}</p>
+                    <p><strong>🎭 Genre:</strong> {{ movie.genre }}</p>
+                    <p><strong>⏳ Duration:</strong> {{ movie.duration }} min</p>
+                    <p><strong>📅 Release Date:</strong> {{ movie.release_date }}</p>
+                </div>
+
+                <!-- Restored Original Description -->
+                <p><strong>📖 Description:</strong> {{ movie.description }}</p>
+                <p>
+                    {{ movie.title }} is a stylish action thriller where a seemingly ordinary man is forced to confront
+                    his dark past when deadly enemies come hunting for him. With intense action, gripping twists,
+                    and a strong emotional core, the film keeps you on the edge of your seat.
+                </p>
+
+                <!-- Restored Heart Icon -->
+                <p class="rating">❤️ {{ movie.rating }}/10</p>
+
+                <!-- Restored Back Button -->
+                <a href="/" class="back-home">⬅ Home</a>
+            </div>
+        </div>
+
+
+
+        <!-- Booking Form -->
+        <div class="booking-form">
+            <h2>Book Your Tickets</h2>
+           <form action="{% url 'seat_selection' %}" method="GET">
+    <label for="location">📍 Select Location:</label>
+    <select id="location" name="location" required onchange="updateTheaters()">
+        <option value="" disabled selected>Choose Location</option>
+        <option value="Vijayawada">Vijayawada</option>
+        <option value="Bangalore">Bangalore</option>
+        <option value="Chennai">Chennai</option>
+    </select>
+
+    <label for="theater">🏛️ Select Theater:</label>
+    <select id="theater" name="theater" required onchange="updateShowtimes()">
+        <option value="" disabled selected>Choose Theater</option>
+    </select>
+
+    <div class onclick="openDatePicker()">
+        <label for="date">📅 Select Date:</label>
+        <input type="date" id="date" name="date" required>
+    </div>
+
+    <label for="showtime">⏰ Select Showtime:</label>
+    <select id="showtime" name="showtime" required>
+        <option value="" disabled selected>Choose Showtime</option>
+    </select>
+
+    <label for="persons">👥 Number of Persons:</label>
+    <input type="number" id="persons" name="persons" min="1" max="10" required>
+
+    <!-- Hidden input to pass movie_id -->
+    <input type="hidden" name="movie_id" value="{{ movie.id }}">
+
+    <button type="submit">Book Now</button>
+</form>
+        </div>
+    </div>
+
+    <script>
+        const theaters = {
+            "Vijayawada": {
+                "INOX PVP Square": ["10:00 AM", "01:00 PM", "06:00 PM"],
+                "PVR Ripples Mall": ["11:00 AM", "03:00 PM", "07:00 PM"],
+                "Sreekanya Cinemax": ["12:00 PM", "04:00 PM", "08:00 PM"]
+            },
+            "Bangalore": {
+                "PVR Orion Mall": ["10:30 AM", "02:00 PM", "07:00 PM"],
+                "INOX Garuda Mall": ["11:30 AM", "03:30 PM", "08:30 PM"],
+                "VR Bengaluru": ["12:00 PM", "04:00 PM", "09:00 PM"]
+            },
+            "Chennai": {
+                "Sathyam Cinemas": ["11:00 AM", "03:00 PM", "08:00 PM"],
+                "PVR Phoenix Mall": ["12:00 PM", "04:30 PM", "09:30 PM"],
+                "AGS Cinemas": ["01:00 PM", "05:30 PM", "10:00 PM"]
+            }
+        };
+
+        function updateTheaters() {
+            const location = document.getElementById("location").value;
+            const theaterSelect = document.getElementById("theater");
+            theaterSelect.innerHTML = '<option value="" disabled selected>Choose Theater</option>';
+
+            if (location in theaters) {
+                Object.keys(theaters[location]).forEach(theater => {
+                    let option = document.createElement("option");
+                    option.value = theater;
+                    option.textContent = theater;
+                    theaterSelect.appendChild(option);
+                });
+            }
+        }
+
+        function updateShowtimes() {
+            const location = document.getElementById("location").value;
+            const theater = document.getElementById("theater").value;
+            const showtimeSelect = document.getElementById("showtime");
+            showtimeSelect.innerHTML = '<option value="" disabled selected>Choose Showtime</option>';
+
+            if (location in theaters && theater in theaters[location]) {
+                theaters[location][theater].forEach(showtime => {
+                    let option = document.createElement("option");
+                    option.value = showtime;
+                    option.textContent = showtime;
+                    showtimeSelect.appendChild(option);
+                });
+            }
+        }
+    </script>
+
+</body>
+</html>

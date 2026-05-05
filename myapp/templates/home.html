@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoxOffice - Home</title>
+    <style>
+        /* General Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #000;
+            color: white;
+            text-align: center;
+        }
+
+        /* Banner Section */
+        .banner {
+            position: relative;
+            width: 100%;
+            height: 85vh;
+            background: url('https://webneel.com/wnet/file/images/11-16/8-xmen-movie-poster-design.jpg') no-repeat center center/cover;
+        }
+        .banner-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .header {
+            width: 100%;
+            position: absolute;
+            top: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .search-container {
+            position: relative;
+            width: 40%;
+        }
+        .search-bar {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .search-dropdown {
+            position: absolute;
+            width: 100%;
+            background: white;
+            color: black;
+            border-radius: 5px;
+            max-height: 200px;
+            overflow-y: auto;
+            box-shadow: 0px 4px 8px rgba(255, 255, 255, 0.2);
+            display: none;
+            z-index: 10;
+        }
+        .search-dropdown div {
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 1px solid #ddd;
+        }
+        .search-dropdown div:hover {
+            background: red;
+            color: white;
+        }
+        .buttons button {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            margin-left: 10px;
+            border-radius: 5px;
+        }
+
+        /* Movie Showcase */
+        h2 {
+            margin-top: 20px;
+            font-size: 28px;
+        }
+        .movies {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 80px;
+            padding: 50px;
+        }
+        .movie-card {
+            width: 200px;
+            background-color: #222;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            text-decoration: none;
+            color: white;
+        }
+        .movie-card:hover {
+            transform: scale(1.1);
+        }
+        .movie-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Banner Section -->
+    <div class="banner">
+        <div class="banner-overlay">
+            <div class="header">
+                <div class="logo">🎬 BoxOfficeX</div>
+                <div class="search-container">
+                    <input type="text" class="search-bar" id="searchInput" placeholder="Search Movies">
+                    <div class="search-dropdown" id="searchDropdown"></div>
+                </div>
+
+                   <div class="buttons">
+ <a href="/login/" style="text-decoration: none;">
+        <button>Bookings</button>
+    <a href="/login/" style="text-decoration: none;">
+        <button>SignIn</button>
+    </a>
+
+    </a>
+</div>
+
+
+            </div>
+        </div>
+    </div>
+
+      <!-- Movie Showcase Section -->
+    <h2>Now Showcasing</h2>
+    <div class="movies">
+        <a href="/movie-details/3/" class="movie-card">
+            <img src="https://upload.wikimedia.org/wikipedia/en/a/a8/Coolie_%282025_film%29_poster.jpg" alt="Coolie">
+            <div class="movie-title">Coolie</div>
+        </a>
+        <a href="/movie-details/4/" class="movie-card">
+            <img src="https://m.media-amazon.com/images/M/MV5BMjEwMGQ2YTMtOTIwNy00MDdjLTkyZjQtMmQ3M2Y5M2NjMzY2XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg" alt="Jana Nayagan">
+            <div class="movie-title">Jana Nayagan</div>
+        </a>
+        <a href="/movie-details/5/" class="movie-card">
+            <img src="https://i0.wp.com/moviegalleri.net/wp-content/uploads/2024/12/Actor-Suriya-Retro-movie-poster-HD.jpg" alt="Retro">
+            <div class="movie-title">Retro</div>
+        </a>
+        <a href="/movie-details/6/" class="movie-card">
+            <img src="https://filmfare.wwmindia.com/content/2024/jan/therajasaabprabhas11705294924.jpg" alt="Rajasaab">
+            <div class="movie-title">Rajasaab</div>
+        </a>
+        <a href="/movie-details/7/" class="movie-card">
+            <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs/d31eaa180297099.6508904b9e1a5.jpg" alt="OG">
+            <div class="movie-title">OG</div>
+        </a>
+        <a href="/movie-details/8/" class="movie-card">
+            <img src="https://m.media-amazon.com/images/M/MV5BOTFiMGJmY2UtZjVmZi00ODQ3LWFiZGUtZGVkMzI0ZmNjODFjXkEyXkFqcGc@._V1_.jpg" alt="The Paradise">
+            <div class="movie-title">The Paradise</div>
+        </a>
+        <a href="/movie-details/9/" class="movie-card">
+            <img src="https://graphicdesignjunction.com/wp-content/uploads/2024/08/movie-poster-15.jpg" alt="Bad Boy">
+            <div class="movie-title">Bad Boy</div>
+        </a>
+        <a href="/movie-details/10/" class="movie-card">
+            <img src="https://c4.wallpaperflare.com/wallpaper/764/590/391/inception-leonardo-dicaprio-movie-posters-2400x3500-entertainment-movies-hd-art-wallpaper-preview.jpg" alt="Inception">
+            <div class="movie-title">Inception</div>
+        </a>
+        <a href="/movie-details/11/" class="movie-card">
+            <img src="https://m.media-amazon.com/images/M/MV5BMmU5NGJlMzAtMGNmOC00YjJjLTgyMzUtNjAyYmE4Njg5YWMyXkEyXkFqcGc@._V1_.jpg" alt="The Batman">
+            <div class="movie-title">The Batman</div>
+        </a>
+        <a href="/movie-details/12/" class="movie-card">
+            <img src="https://preview.redd.it/john-wick-1-has-turned-10-v0-w81a309yynwd1.jpeg?width=640&crop=smart&auto=webp&s=dd807d4098d702cca05191fa5ff9678d521f8c7e" alt="John Wick-4">
+            <div class="movie-title">John Wick-4</div>
+        </a>
+    </div>
+
+    <script>
+        const movies = [
+            { title: "Coolie", link: "/movie-details/3/" },
+            { title: "Jana Nayagan", link: "/movie-details/4/" },
+            { title: "Retro", link: "/movie-details/5/" },
+            { title: "Rajasaab", link: "/movie-details/6/" },
+            { title: "OG", link: "/movie-details/7/" },
+            { title: "The Paradise", link: "/movie-details/8/" },
+            { title: "Bad Boy", link: "/movie-details/9/" },
+            { title: "Inception", link: "/movie-details/10/" },
+            { title: "The Batman", link: "/movie-details/11/" },
+            { title: "John Wick-4", link: "/movie-details/12/" },
+        ];
+
+        const searchInput = document.getElementById("searchInput");
+        const searchDropdown = document.getElementById("searchDropdown");
+
+        searchInput.addEventListener("input", function () {
+            const query = searchInput.value.toLowerCase();
+            searchDropdown.innerHTML = "";
+            if (query) {
+                const filteredMovies = movies.filter(movie => movie.title.toLowerCase().includes(query));
+                filteredMovies.forEach(movie => {
+                    const div = document.createElement("div");
+                    div.textContent = movie.title;
+                    div.onclick = () => window.location.href = movie.link;
+                    searchDropdown.appendChild(div);
+                });
+                searchDropdown.style.display = filteredMovies.length ? "block" : "none";
+            } else {
+                searchDropdown.style.display = "none";
+            }
+        });
+
+        document.addEventListener("click", function (event) {
+            if (!searchInput.contains(event.target) && !searchDropdown.contains(event.target)) {
+                searchDropdown.style.display = "none";
+            }
+        });
+    </script>
+
+</body>
+</html>
